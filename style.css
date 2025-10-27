@@ -1,0 +1,503 @@
+/* Pengaturan Dasar dengan Dark Mode */
+:root {
+    /* Light Theme */
+    --bg-color: #f8fafc;
+    --section-color: #ffffff;
+    --text-color: #334155;
+    --primary-color: #3b82f6;
+    --danger-color: #ef4444;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --info-color: #06b6d4;
+    --border-color: #e2e8f0;
+    --grey-color: #64748b;
+    --accordion-bg: #ffffff;
+    --accordion-hover: #f8fafc;
+    --input-bg: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    /* Dark Theme */
+    --bg-color: #0f172a;
+    --section-color: #1e293b;
+    --text-color: #f1f5f9;
+    --primary-color: #60a5fa;
+    --danger-color: #f87171;
+    --success-color: #34d399;
+    --warning-color: #fbbf24;
+    --info-color: #22d3ee;
+    --border-color: #334155;
+    --grey-color: #94a3b8;
+    --accordion-bg: #1e293b;
+    --accordion-hover: #334155;
+    --input-bg: #334155;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 1rem;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Header dengan Toggle */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.header-title {
+    flex: 1;
+}
+
+.theme-toggle {
+    background: var(--section-color);
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    margin-left: 1rem;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .theme-toggle .theme-icon {
+    content: "☀️";
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+}
+
+#current-date {
+    font-size: 1rem;
+    color: var(--grey-color);
+    margin-top: 0;
+}
+
+/* Style Navigasi */
+nav {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+    gap: 0.5rem;
+}
+
+.nav-btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 2px solid var(--primary-color);
+    background-color: transparent;
+    color: var(--primary-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover { 
+    background-color: var(--accordion-hover); 
+}
+.nav-btn.active { 
+    background-color: var(--primary-color); 
+    color: white; 
+}
+
+/* Layout Konten Halaman */
+.page-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Accordion Styles */
+.accordion-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.accordion-item {
+    background-color: var(--accordion-bg);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px var(--shadow-color);
+}
+
+.accordion-item.active {
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    background-color: var(--accordion-bg);
+    transition: background-color 0.3s ease;
+    border-bottom: 1px solid transparent;
+}
+
+.accordion-item.active .accordion-header {
+    border-bottom-color: var(--border-color);
+    background-color: var(--accordion-hover);
+}
+
+.accordion-header:hover {
+    background-color: var(--accordion-hover);
+}
+
+.accordion-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+}
+
+.accordion-title h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    flex: 1;
+}
+
+.budget-amount {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.budget-amount.total-amount {
+    color: var(--success-color);
+}
+
+.budget-amount.warning-amount {
+    color: var(--warning-color);
+}
+
+.accordion-icon {
+    font-size: 0.8rem;
+    color: var(--grey-color);
+    transition: transform 0.3s ease;
+    margin-left: 1rem;
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    background-color: var(--accordion-bg);
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 500px;
+    padding: 1.25rem;
+}
+
+/* Konten dalam accordion */
+.accordion-content .input-grup {
+    margin-bottom: 1rem;
+}
+
+.accordion-content .budget-note {
+    margin: 0 0 1rem 0;
+    font-size: 0.9rem;
+    color: var(--grey-color);
+    font-style: italic;
+}
+
+/* Grup Input & Tombol */
+.input-grup { 
+    display: flex; 
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px var(--shadow-color);
+}
+
+.input-grup input[type="number"] { 
+    flex-grow: 1; 
+    padding: 0.75rem; 
+    border: 1px solid var(--border-color); 
+    border-right: none;
+    font-size: 1rem; 
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    -moz-appearance: textfield; 
+    appearance: textfield; 
+}
+
+.input-grup input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.input-grup input[type="number"]::-webkit-outer-spin-button,
+.input-grup input[type="number"]::-webkit-inner-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+}
+
+.input-grup button { 
+    padding: 0.75rem 1rem; 
+    background-color: var(--primary-color); 
+    color: white; 
+    border: none; 
+    font-size: 0.9rem; 
+    cursor: pointer; 
+    font-weight: 600; 
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+}
+
+.input-grup button:hover { 
+    background-color: color-mix(in srgb, var(--primary-color) 80%, black 20%); 
+}
+
+/* Tombol Aksi */
+.btn-aksi { 
+    padding: 0.75rem 1rem; 
+    font-size: 0.9rem; 
+    font-weight: 600; 
+    border: none; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 100%;
+}
+
+.btn-aksi:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+#btn-transfer { 
+    background-color: var(--success-color); 
+    color: white; 
+}
+
+#btn-transfer:hover {
+    background-color: color-mix(in srgb, var(--success-color) 80%, black 20%);
+}
+
+.btn-bahaya { 
+    background-color: var(--danger-color); 
+    color: white; 
+}
+
+.btn-bahaya:hover {
+    background-color: color-mix(in srgb, var(--danger-color) 80%, black 20%);
+}
+
+.btn-bahaya-outline { 
+    background-color: transparent; 
+    color: var(--danger-color); 
+    border: 2px solid var(--danger-color); 
+}
+
+.btn-bahaya-outline:hover { 
+    background-color: var(--danger-color); 
+    color: white; 
+}
+
+.btn-cepat { 
+    background-color: var(--warning-color); 
+    color: #1e293b; 
+    font-weight: 600; 
+}
+
+.btn-cepat:hover { 
+    background-color: color-mix(in srgb, var(--warning-color) 80%, black 20%); 
+}
+
+.btn-secondary {
+    background-color: var(--grey-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: color-mix(in srgb, var(--grey-color) 80%, black 20%);
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.quick-actions .btn-aksi {
+    width: auto;
+    flex: 1;
+}
+
+/* Settings Controls */
+.settings-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Style untuk Halaman Laporan */
+.report-container {
+    background-color: var(--section-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px var(--shadow-color);
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 6px;
+    margin-top: 1rem;
+    border: 1px solid var(--border-color);
+}
+
+#report-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--section-color);
+}
+
+#report-table th,
+#report-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#report-table th {
+    background-color: var(--accordion-hover);
+    font-weight: 600;
+    color: var(--grey-color);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#report-table tbody tr:hover {
+    background-color: var(--accordion-hover);
+}
+
+.report-amount.expense { color: var(--danger-color); font-weight: bold; }
+.report-amount.transfer { color: var(--success-color); font-weight: bold; }
+.report-amount.system { color: var(--primary-color); font-style: italic; font-size: 0.9rem; }
+#report-body .no-data-row td { text-align: center; color: var(--grey-color); padding: 2rem; font-style: italic; }
+
+/* Toast Notifications */
+.toast {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--section-color);
+    color: var(--text-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px var(--shadow-color);
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    body {
+        padding: 0.75rem;
+    }
+    
+    .header-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .theme-toggle {
+        margin-left: 0;
+    }
+    
+    .accordion-header {
+        padding: 0.875rem 1rem;
+    }
+    
+    .accordion-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .accordion-title h3 {
+        font-size: 0.95rem;
+    }
+    
+    .budget-amount {
+        font-size: 1rem;
+    }
+    
+    .input-grup {
+        flex-direction: column;
+    }
+    
+    .input-grup input[type="number"] {
+        border-radius: 6px 6px 0 0;
+        border-right: 1px solid var(--border-color);
+        border-bottom: none;
+    }
+    
+    .input-grup button {
+        border-radius: 0 0 6px 6px;
+    }
+    
+    .quick-actions {
+        flex-direction: column;
+    }
+}

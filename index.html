@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajer Budget</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="header-title">
+                <h1>Dompet Mingguan Saya</h1>
+                <p id="current-date">Memuat tanggal...</p>
+            </div>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <nav>
+        <button id="nav-dashboard" class="nav-btn active">Dashboard</button>
+        <button id="nav-laporan" class="nav-btn">Laporan</button>
+    </nav>
+
+    <section id="page-dashboard" class="page-content">
+        <div class="accordion-container">
+            <!-- Makan -->
+            <div class="accordion-item active">
+                <div class="accordion-header">
+                    <div class="accordion-title">
+                        <h3>🍽️ Makan (Nugget)</h3>
+                        <span class="budget-amount" id="sisa-makan">Rp 140.000</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="input-grup">
+                        <input type="number" id="input-makan" placeholder="Jumlah terpakai...">
+                        <button id="btn-makan">Kurangi</button>
+                    </div>
+                    <button id="btn-habiskan-makan" class="btn-aksi btn-cepat">Habiskan Sisa Budget</button>
+                </div>
+            </div>
+
+            <!-- Jajan 1 -->
+            <div class="accordion-item active">
+                <div class="accordion-header">
+                    <div class="accordion-title">
+                        <h3>🍕 Jajan 1 (Selasa)</h3>
+                        <span class="budget-amount" id="sisa-jajan1">Rp 60.000</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="input-grup">
+                        <input type="number" id="input-jajan1" placeholder="Jumlah terpakai...">
+                        <button id="btn-jajan1">Kurangi</button>
+                    </div>
+                    <button id="btn-habiskan-jajan1" class="btn-aksi btn-cepat">Habiskan Sisa Budget</button>
+                </div>
+            </div>
+
+            <!-- Jajan 2 -->
+            <div class="accordion-item active">
+                <div class="accordion-header">
+                    <div class="accordion-title">
+                        <h3>🍰 Jajan 2 (Kamis)</h3>
+                        <span class="budget-amount" id="sisa-jajan2">Rp 60.000</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="input-grup">
+                        <input type="number" id="input-jajan2" placeholder="Jumlah terpakai...">
+                        <button id="btn-jajan2">Kurangi</button>
+                    </div>
+                    <button id="btn-habiskan-jajan2" class="btn-aksi btn-cepat">Habiskan Sisa Budget</button>
+                </div>
+            </div>
+
+            <!-- Dana Bulanan -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div class="accordion-title">
+                        <h3>📅 Dana Bulanan (iCloud/Kuota)</h3>
+                        <span class="budget-amount" id="sisa-bulanan">Rp 21.250</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p class="budget-note">Sisihkan ini, jangan dipakai!</p>
+                </div>
+            </div>
+
+            <!-- Tabungan Murni -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div class="accordion-title">
+                        <h3>💰 Tabungan Murni (ke Mandiri)</h3>
+                        <span class="budget-amount" id="sisa-tabungan">Rp 68.750</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <button id="btn-transfer" class="btn-aksi">Pindahkan ke Mandiri</button>
+                </div>
+            </div>
+
+            <!-- Total Tabungan -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div class="accordion-title">
+                        <h3>🎉 Total Tabungan (di Mandiri)</h3>
+                        <span class="budget-amount total-amount" id="total-tabungan-display">Rp 0</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p class="budget-note">Ini adalah total yang sudah Anda pindahkan.</p>
+                </div>
+            </div>
+
+            <!-- Keperluan Mendadak -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div class="accordion-title">
+                        <h3>🚨 Keperluan Mendadak</h3>
+                        <span class="budget-amount warning-amount">-</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p class="budget-note">Ambil dari <b>Total Tabungan Mandiri</b> Anda. Gunakan dengan bijak.</p>
+                    <div class="input-grup">
+                        <input type="number" id="input-darurat" placeholder="Jumlah keperluan...">
+                        <button id="btn-darurat" class="btn-bahaya">Ambil Dana</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pengaturan -->
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div class="accordion-title">
+                        <h3>⚙️ Pengaturan</h3>
+                        <span class="budget-amount">-</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="settings-controls">
+                        <button id="btn-reset" class="btn-aksi btn-bahaya">Reset Mingguan</button>
+                        <button id="btn-reset-total" class="btn-aksi btn-bahaya-outline">Reset Total Tabungan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button id="btn-expand-all" class="btn-aksi btn-secondary">Buka Semua</button>
+            <button id="btn-collapse-all" class="btn-aksi btn-secondary">Tutup Semua</button>
+        </div>
+    </section>
+
+    <section id="page-laporan" class="page-content" style="display: none;">
+        <div class="report-container">
+            <h3>Histori Laporan Transaksi</h3>
+            <p>Semua transaksi Anda akan muncul di tabel ini.</p>
+            
+            <button id="btn-reset-laporan" class="btn-aksi btn-bahaya-outline">Reset Histori Laporan</button>
+
+            <div class="table-container">
+                <table id="report-table">
+                    <thead>
+                        <tr>
+                            <th>Tipe Transaksi</th>
+                            <th>Tanggal</th>
+                            <th>Jumlah</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-body">
+                        <!-- Data laporan akan dimasukkan di sini -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
